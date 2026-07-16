@@ -1,62 +1,53 @@
+# Selenium UI Automation Framework
 
-# Final Selenium Automation Project
+UI test automation project with **22 collected test cases** for the [Oscar Sandbox](https://selenium1py.pythonanywhere.com/en-gb/) e-commerce application. The suite uses Python, Selenium, Pytest, and the Page Object Model to validate login, registration, catalogue, basket, and product flows.
 
-This is a UI test automation project developed using **Python**, **Selenium**, and **Pytest**.  
-It tests the functionality of the [Restful Booker](https://restful-booker.herokuapp.com) web application, focusing on booking-related scenarios.
+## Test coverage
 
-## 📌 Features
-- Token-based login automation
-- Create a new booking
-- Update existing booking
-- Delete booking
-- Automated setup and teardown with Pytest fixtures
-- Modular structure using the Page Object Model
+- Login and registration page validation
+- Navigation from catalogue and product pages
+- Product name and price checks after adding an item to the basket
+- Empty-basket validation for guest users
+- Parametrized promotional scenarios, including a documented expected failure
+- Registered-user and guest-user product flows
+- Multilingual browser configuration through `--language`
 
-## 🧰 Tech Stack
+## Tech stack
+
 - Python 3.10+
-- Selenium WebDriver
-- Pytest
-- Page Object Model (POM)
-- RESTful API testing concepts
+- Selenium WebDriver and Selenium Manager
+- Pytest fixtures, markers, and parametrization
+- Page Object Model
 
-## 🚀 How to Run Tests
+## Project structure
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/oddinokiy/final_project_selenium.git
-   cd final_project_selenium
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Run tests:
-   ```bash
-   pytest
-   ```
-
-## 📂 Project Structure
-
-```
-final_project_selenium/
-│
-├── pages/              # Page Object Models for Login and Booking
-├── tests/              # Pytest-based test scripts
-├── conftest.py         # Fixtures and setup
-├── pytest.ini          # Pytest configuration
-├── requirements.txt    # List of required packages
-└── README.md           # Project documentation
+```text
+.
+├── pages/                # Page objects and locators
+├── conftest.py           # Browser fixture and CLI options
+├── pytest.ini            # Pytest settings and markers
+├── test_login_page.py
+├── test_main_page.py
+└── test_product_page.py
 ```
 
-## ✅ Example Test Scenarios
-- ✅ Create a booking and validate the response
-- ✅ Authenticate using token and perform authorized actions
-- ✅ Update a booking with new data
-- ✅ Delete a booking and check the result
+## Run locally
 
-## 👨‍💻 Author
-**Nikita Sharoiko-Shakhrai**  
-Final project for QA Automation (Python + Selenium)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+pytest --language=en
+```
 
+Run Chrome in headless mode:
+
+```bash
+pytest --headless --language=en
+```
+
+The `registration` marker identifies scenarios that create a disposable sandbox account. CI excludes those scenarios from automatic runs.
+
+## Author
+
+[Nikita Sharoiko-Shakhrai](https://www.linkedin.com/in/nikita-sharoiko-shakhrai-543aba267/) — QA Engineer focused on Python test automation.

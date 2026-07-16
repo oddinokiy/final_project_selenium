@@ -1,18 +1,17 @@
-from selenium.common.exceptions import NoSuchElementException, NoAlertPresentException
 import math
-import time
-from selenium.common.exceptions import TimeoutException
-from selenium.webdriver.support.ui import WebDriverWait
+
+from selenium.common.exceptions import NoSuchElementException, TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
 from .locators import BasePageLocators
 
 
-class BasePage():
+class BasePage:
     def __init__(self, browser, url, timeout=10):
         self.browser = browser
         self.url = url
         self.browser.implicitly_wait(timeout)
-
 
     def open(self):
         self.browser.get(self.url)
@@ -24,65 +23,52 @@ class BasePage():
             return False
         return True
 
-    def solve_quiz_and_get_code(self):
-        alert = self.browser.switch_to.alert
-        x = alert.text.split(" ")[2]
-        answer = str(math.log(abs((12 * math.sin(float(x))))))
-        alert.send_keys(answer)
-        alert.accept()
-        try:
-            alert = self.browser.switch_to.alert
-            alert_text = alert.text
-            print(f"\n=== ALERT TEXT: {alert_text} ===\n")  # тут будет видно число
-            time.sleep(10)
-            alert.accept()
-        except NoAlertPresentException:
-            print("No second alert presented")
-
-
-
-    def is_not_element_present(self,how,what,timeout=4):
+    def is_not_element_present(self, how, what, timeout=4):
         try:
             WebDriverWait(self.browser, timeout).until(
                 EC.presence_of_element_located((how, what))
             )
         except TimeoutException:
             return True
-
         return False
-
 
     def is_disappeared(self, how, what, timeout=4):
         try:
-            WebDriverWait(self.browser, timeout, 1, TimeoutException).until_not(
-                EC.presence_of_element_located((how, what))
+            WebDriverWait(self.browser, timeout).until_not(
+                EC.visibility_of_element_located((how, what))
             )
         except TimeoutException:
             return False
-
         return True
 
+    def solve_quiz_and_get_code(self):
+        alert = WebDriverWait(self.browser, 10).until(EC.alert_is_present())
+        value = float(alert.text.split(" ")[2])
+        answer = str(math.log(abs(12 * math.sin(value))))
+        alert.send_keys(answer)
+        alert.accept()
+
+        try:
+            result_alert = WebDriverWait(self.browser, 2).until(EC.alert_is_present())
+        except TimeoutException:
+            return None
+
+        result = result_alert.text
+        result_alert.accept()
+        return result
 
     def go_to_login_page(self):
-        link = self.browser.find_element(*BasePageLocators.LOGIN_LINK)
-        link.click()
+        self.browser.find_element(*BasePageLocators.LOGIN_LINK).click()
 
     def should_be_login_link(self):
-        assert self.is_element_present(*BasePageLocators.LOGIN_LINK), "Login link is not presented"
-
+        assert self.is_element_present(
+            *BasePageLocators.LOGIN_LINK
+        ), "Login link is not visible"
 
     def go_to_basket(self):
         self.browser.find_element(*BasePageLocators.BASKET_LINK).click()
 
-
-
     def should_be_authorized_user(self):
-        assert self.is_element_present(*BasePageLocators.USER_ICON), "User icon is not presented," \
-                                                                     " probably unauthorised user"
-
-
-
-
-
-
-
+        assert self.is_element_present(
+            *BasePageLocators.USER_ICON
+        ), "Authorized user icon is not visible"
