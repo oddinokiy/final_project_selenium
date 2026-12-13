@@ -1,6 +1,6 @@
 import math
 
-from selenium.common.exceptions import NoSuchElementException, TimeoutException
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
@@ -11,15 +11,20 @@ class BasePage:
     def __init__(self, browser, url, timeout=10):
         self.browser = browser
         self.url = url
-        self.browser.implicitly_wait(timeout)
+        self.timeout = timeout
 
     def open(self):
         self.browser.get(self.url)
 
+    def find_element(self, how, what):
+        return WebDriverWait(self.browser, self.timeout).until(
+            EC.presence_of_element_located((how, what))
+        )
+
     def is_element_present(self, how, what):
         try:
-            self.browser.find_element(how, what)
-        except NoSuchElementException:
+            self.find_element(how, what)
+        except TimeoutException:
             return False
         return True
 
@@ -58,7 +63,7 @@ class BasePage:
         return result
 
     def go_to_login_page(self):
-        self.browser.find_element(*BasePageLocators.LOGIN_LINK).click()
+        self.find_element(*BasePageLocators.LOGIN_LINK).click()
 
     def should_be_login_link(self):
         assert self.is_element_present(
@@ -66,7 +71,7 @@ class BasePage:
         ), "Login link is not visible"
 
     def go_to_basket(self):
-        self.browser.find_element(*BasePageLocators.BASKET_LINK).click()
+        self.find_element(*BasePageLocators.BASKET_LINK).click()
 
     def should_be_authorized_user(self):
         assert self.is_element_present(

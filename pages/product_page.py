@@ -12,16 +12,16 @@ class ProductPage(BasePage):
         ).click()
 
     def should_be_product_name_correct(self):
-        product_name = self.browser.find_element(
+        product_name = self.find_element(
             *ProductPageLocators.PRODUCT_NAME
         ).text
-        message_name = self.browser.find_element(
+        message_name = self.find_element(
             *ProductPageLocators.SUCCESS_MESSAGE_PRODUCT_NAME
         ).text
         assert product_name == message_name, "Product name in the message is incorrect"
 
     def should_be_price_correct(self):
-        product_price = self.browser.find_element(
+        product_price = self.find_element(
             *ProductPageLocators.PRODUCT_PRICE
         ).text
         WebDriverWait(self.browser, 10).until(
@@ -29,7 +29,7 @@ class ProductPage(BasePage):
                 ProductPageLocators.SUCCESS_MESSAGE_PRICE
             )
         )
-        message_price = self.browser.find_element(
+        message_price = self.find_element(
             *ProductPageLocators.SUCCESS_MESSAGE_PRICE
         ).text
         assert product_price == message_price, "Price in the message is incorrect"

@@ -1,5 +1,7 @@
 # Selenium UI Automation Framework
 
+[![Selenium checks](https://github.com/oddinokiy/final_project_selenium/actions/workflows/checks.yml/badge.svg)](https://github.com/oddinokiy/final_project_selenium/actions/workflows/checks.yml)
+
 UI test automation project with **22 collected test cases** for the [Oscar Sandbox](https://selenium1py.pythonanywhere.com/en-gb/) e-commerce application. The suite uses Python, Selenium, Pytest, and the Page Object Model to validate login, registration, catalogue, basket, and product flows.
 
 ## Test coverage
@@ -46,7 +48,21 @@ Run Chrome in headless mode:
 pytest --headless --language=en
 ```
 
-The `registration` marker identifies scenarios that create a disposable sandbox account. CI excludes those scenarios from automatic runs.
+Collect all cases without starting Chrome or accessing the sandbox:
+
+```bash
+pytest --collect-only -q
+```
+
+The `registration` marker identifies scenarios that create a disposable sandbox account. To run the guest scenarios in the external Oscar sandbox:
+
+```bash
+pytest --headless --language=en -m "not registration"
+```
+
+GitHub Actions collects the suite on pushes to main and on pull requests. A manual workflow run also opens Oscar in headless Chrome and checks the login link, login navigation, and the login and registration forms.
+
+Two cases are marked as expected failures. A browser run requires Chrome and access to the Oscar sandbox.
 
 ## Author
 

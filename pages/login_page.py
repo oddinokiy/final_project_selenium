@@ -22,7 +22,7 @@ class LoginPage(BasePage):
         ), "Registration form is not visible"
 
     def register_new_user(self, email, password):
-        self.browser.find_element(*LoginPageLocators.EMAIL_FIELD).send_keys(email)
-        self.browser.find_element(*LoginPageLocators.PASSWORD_1).send_keys(password)
-        self.browser.find_element(*LoginPageLocators.PASSWORD_2).send_keys(password)
-        self.browser.find_element(*LoginPageLocators.REG_BUTTON).click()
+        self.find_element(*LoginPageLocators.EMAIL_FIELD).send_keys(email)
+        self.find_element(*LoginPageLocators.PASSWORD_1).send_keys(password)
+        self.find_element(*LoginPageLocators.PASSWORD_2).send_keys(password)
+        self.find_element(*LoginPageLocators.REG_BUTTON).click()
